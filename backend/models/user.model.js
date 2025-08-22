@@ -2,12 +2,12 @@ import mongoose from "mongoose";
 
 
 const userSchema= new mongoose.Schema({
-   username:{
+  
+   fullname:{
       type:String,
       required:true,
-      unique:true
    },
-   fullname:{
+    username:{
       type:String,
       required:true,
       unique:true

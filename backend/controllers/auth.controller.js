@@ -1,3 +1,68 @@
-  export const test=(req,res)=>{
-res.json({message:"api is working properly"})
-}
+import User from "../models/user.model.js";
+import bcrypt from "bcryptjs";
+
+export const test = (req, res) => {
+  res.json({ message: "api is working properly" });
+};
+
+export const register = async (req, res) => {
+  try {
+    const { fullname, username, email, password } = req.body;
+    //let's check if they all the fields are available
+    if (!fullname || !username || !email || !password) {
+      return res.status(400).json({ error: "Fill all fields" });
+    }
+    //let's check if the email is correct format
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ error: "Invalid email format" });
+    }
+    //let's check if the user with same email already existing
+    const existingEmail = await User.findOne({ email });
+    if (existingEmail) {
+      return res
+        .status(400)
+        .json({ error: "User have this Email already existing" });
+    }
+    //let's check if the user with same username already existing
+    const existingUsername = await User.findOne({ email });
+    if (existingUsername) {
+      return res
+        .status(400)
+        .json({ error: "User have username this Email already existing" });
+    }
+    //let's check the password is at least 6 character long
+    if (password.length < 6) {
+      return res
+        .status(400)
+        .json({ error: "Password must be at least 6 characters long" });
+    }
+    //let's hash the password
+    const hashedPassword = bcrypt.hashSync(password, 20);
+    //let's create new user
+    const newUser = new User({
+      fullname,
+      username,
+      email,
+      password: hashedPassword,
+    });
+    if (newUser) {
+      await newUser.save();
+      //TODO:generate the token and set cookie
+      return res
+        .status(201)
+        .json({
+          _id: newUser._id,
+          fullname: newUser.fullname,
+          username: newUser.username,
+          email: newUser.email,
+        });
+    }
+    else{
+      return res.status(400).json({ error: "Invalid user data" })  
+    }
+  } catch (error) {
+    console.log(`Error signup controller ${error.message}`);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
