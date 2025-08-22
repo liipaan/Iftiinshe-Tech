@@ -1,6 +1,7 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import { generateTokenAndSetCookie } from "../utils/generateTokenAndSetCookie.js";
+import { json } from "express";
 
 export const test = (req, res) => {
   res.json({ message: "api is working properly" });
@@ -49,7 +50,7 @@ export const register = async (req, res) => {
     });
     if (newUser) {
       await newUser.save();
-      generateTokenAndSetCookie(newUser._id,res)
+      generateTokenAndSetCookie(newUser._id, res);
       return res.status(201).json({
         _id: newUser._id,
         fullname: newUser.fullname,
@@ -64,4 +65,39 @@ export const register = async (req, res) => {
     return res.status(500).json({ error: "Internal server error" });
   }
 };
- 
+
+export const login = async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    //check if the fields are empty
+    if (!username || !password) {
+      return res
+        .status(400)
+        .json({ error: "username and password are required" });
+    }
+
+    //let's check the user existing
+    const user = await User.findOne({ username });
+    if (!user) {
+      return res
+        .status(404)
+        .json({ error: `User with the ${username} username doesn't exist` });
+    }
+
+    //compare the password
+    const isPasswordCorrect = bcrypt.compareSync(password, user?.password);
+    if (!isPasswordCorrect) {
+      return res.status(400).json({ error: "Invalid credentials" });
+    }
+    generateTokenAndSetCookie(user._id, res);
+    return res.status(200).json({
+      _id: user._id,
+      fullname: user.fullname,
+      username: user.username,
+      email: user.email,
+    });
+  } catch (error) {
+    console.error(`Error login controller:${error.message}`);
+    return res.status(500).json({ error: "internal server error" });
+  }
+};
