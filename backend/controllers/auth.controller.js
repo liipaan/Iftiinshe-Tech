@@ -1,5 +1,6 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
+import { generateTokenAndSetCookie } from "../utils/generateTokenAndSetCookie.js";
 
 export const test = (req, res) => {
   res.json({ message: "api is working properly" });
@@ -25,7 +26,7 @@ export const register = async (req, res) => {
         .json({ error: "User have this Email already existing" });
     }
     //let's check if the user with same username already existing
-    const existingUsername = await User.findOne({ email });
+    const existingUsername = await User.findOne({ username });
     if (existingUsername) {
       return res
         .status(400)
@@ -38,7 +39,7 @@ export const register = async (req, res) => {
         .json({ error: "Password must be at least 6 characters long" });
     }
     //let's hash the password
-    const hashedPassword = bcrypt.hashSync(password, 20);
+    const hashedPassword = bcrypt.hashSync(password, 10);
     //let's create new user
     const newUser = new User({
       fullname,
@@ -48,21 +49,19 @@ export const register = async (req, res) => {
     });
     if (newUser) {
       await newUser.save();
-      //TODO:generate the token and set cookie
-      return res
-        .status(201)
-        .json({
-          _id: newUser._id,
-          fullname: newUser.fullname,
-          username: newUser.username,
-          email: newUser.email,
-        });
-    }
-    else{
-      return res.status(400).json({ error: "Invalid user data" })  
+      generateTokenAndSetCookie(newUser._id,res)
+      return res.status(201).json({
+        _id: newUser._id,
+        fullname: newUser.fullname,
+        username: newUser.username,
+        email: newUser.email,
+      });
+    } else {
+      return res.status(400).json({ error: "Invalid user data" });
     }
   } catch (error) {
     console.log(`Error signup controller ${error.message}`);
     return res.status(500).json({ error: "Internal server error" });
   }
 };
+ 
