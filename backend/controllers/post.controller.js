@@ -1,30 +1,49 @@
-
+import User from "../models/user.model.js";
 //create post
-export const createPost=async(req,res)=>{
-
-}
+export const createPost = async (req, res) => {
+  try {
+    //1. destructuring post content from request body
+    const { content, title, category } = req.body;
+    let { image } = req.body;
+    //2.get authenticated user Id and convert to string
+    const userId = req.user._id.toString();
+    //3.verify user to exist in database
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(401).json({ error: "you are not Authenticated" });
+    }
+    //4.validate post contact requirement
+    if (!content) {
+      //TODO also check if the post contains image or not
+      return res
+        .status(400)
+        .json({ error: "Post must contain both content and image" });
+    }
+    //TODO handle image uploading
+    //create new post
+    const newPost=new Post({
+        content,
+        title,
+        category,
+        author:userId,
+        //TODO image
+    })
+    //let's save the post
+    await newPost.save()
+    //return create post 
+    res.status(201).json(newPost)
+  } catch (error) {
+    console.error(`Error in create post controller:${error.message}`);
+    return res.status(500).json({ Error: "Internal server error" });
+  }
+};
 //get All post
-export const getAllPost=async(req,res)=>{
-
-  
-}
-//get post  
-export const getPostById=async(req,res)=>{
-
-
-}
-//update post  
-export const updatePost=async(req,res)=>{
-
-
-}
-//delete post  
-export const deletePost=async(req,res)=>{
-
-
-}
-//get user post  
-export const getUserPost=async(req,res)=>{
-
-
-}
+export const getAllPost = async (req, res) => {};
+//get post
+export const getPostById = async (req, res) => {};
+//update post
+export const updatePost = async (req, res) => {};
+//delete post
+export const deletePost = async (req, res) => {};
+//get user post
+export const getUserPost = async (req, res) => {};
