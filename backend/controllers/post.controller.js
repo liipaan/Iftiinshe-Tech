@@ -48,7 +48,7 @@ export const getAllPost = async (req, res) => {
     //1.get all posts
     const posts = await Post.find()
       .sort({ createdAt: -1 })
-      .populate({ path: "author",select:"-password" });
+      .populate({ path: "author", select: "-password" });
     //check result
     if (posts === 0) {
       return res.status(200).json([]);
@@ -61,7 +61,21 @@ export const getAllPost = async (req, res) => {
   }
 };
 //get post
-export const getPostById = async (req, res) => {};
+export const getPostById = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id).populate({
+      path: "author",
+      select: "-password",
+    });
+    if(!post){
+        return res.status(404).json({error:" Post not found"})
+    }
+    return res.status(200).json(post)
+  } catch (error) {
+    console.error(`Error in get by id post controller:${error.message}`);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
 //update post
 export const updatePost = async (req, res) => {};
 //delete post
