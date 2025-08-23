@@ -114,15 +114,38 @@ export const updatePost = async (req, res) => {
     const updatedPost = await Post.findByIdAndUpdate(
       id,
       { title, content, category, image },
-      { new: true ,runValidators:true}
+      { new: true, runValidators: true }
     );
-    return res.status(200).json(updatePost)
+    return res.status(200).json(updatePost);
   } catch (error) {
     console.error(`Error in update post controller:${error.message}`);
     return res.status(500).json({ error: "Internal server error" });
   }
 };
 //delete post
-export const deletePost = async (req, res) => {};
+export const deletePost = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id);
+    if (!post) {
+      return res.status(404).json({ message: "Post not found" });
+    }
+    if (post.author.toString() !== req.user._id.toString()) {
+      return res
+        .status(403)
+        .json({ error: "Unauthorized to delete this post" });
+    }
+    //let's delete post image from cloudinary
+    if (post.image) {
+      const imageId = post.image.split("/").pop().split(".")[0];
+      await cloudinary.uploader.destroy(imageId);
+    }
+
+    await Post.findByIdAndDelete(req.params.id);
+    return res.status(200).json({ message: "Delete post was successfully" });
+  } catch (error) {
+    console.error(`Error in delete post controller:${error.message}`);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
 //get user post
 export const getUserPost = async (req, res) => {};
