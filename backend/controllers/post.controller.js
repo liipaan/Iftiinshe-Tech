@@ -1,4 +1,6 @@
 import User from "../models/user.model.js";
+import Post from "../models/post.model.js";
+import { v2 as cloudinary } from "cloudinary";
 //create post
 export const createPost = async (req, res) => {
   try {
@@ -12,26 +14,29 @@ export const createPost = async (req, res) => {
     if (!user) {
       return res.status(401).json({ error: "you are not Authenticated" });
     }
-    //4.validate post contact requirement
-    if (!content) {
-      //TODO also check if the post contains image or not
+    //4.validate post contact  and image requirement
+    if (!content && !image) {
       return res
         .status(400)
         .json({ error: "Post must contain both content and image" });
     }
-    //TODO handle image uploading
+    //handle image uploading
+    if (image) {
+      const uploadedImage = await cloudinary.uploader.upload(image);
+      image = uploadedImage.secure_url;
+    }
     //create new post
-    const newPost=new Post({
-        content,
-        title,
-        category,
-        author:userId,
-        //TODO image
-    })
+    const newPost = new Post({
+      content,
+      title,
+      category,
+      author: userId,
+      image
+    });
     //let's save the post
-    await newPost.save()
-    //return create post 
-    res.status(201).json(newPost)
+    await newPost.save();
+    //return create post
+    res.status(201).json(newPost);
   } catch (error) {
     console.error(`Error in create post controller:${error.message}`);
     return res.status(500).json({ Error: "Internal server error" });
