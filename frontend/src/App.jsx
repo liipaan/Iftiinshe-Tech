@@ -1,9 +1,10 @@
-import React from 'react'
+
+import NavBar from './components/NavBar'
 
 const App = () => {
   return (
-    <div className='bg-blue-500 text-3xl'>
-      App
+    <div>
+     <NavBar/>
     </div>
   )
 }
