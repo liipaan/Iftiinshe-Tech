@@ -104,12 +104,12 @@ export const login = async (req, res) => {
 };
 
 //logout
-export const logout=(req,res)=>{
+export const logout = (req, res) => {
   try {
-    res.clearCookie("access_token")
-    res.status(200).json({message:"logged out successfully"})
+    res.clearCookie("access_token");
+    res.status(200).json({ message: "logged out successfully" });
   } catch (error) {
-    console.error(`Error in logout controller:${error.message}`)
-    return res.status(500).json({error:"internal server error"})
+    console.error(`Error in logout controller:${error.message}`);
+    return res.status(500).json({ error: "internal server error" });
   }
-}
+};
