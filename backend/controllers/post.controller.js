@@ -67,17 +67,61 @@ export const getPostById = async (req, res) => {
       path: "author",
       select: "-password",
     });
-    if(!post){
-        return res.status(404).json({error:" Post not found"})
+    if (!post) {
+      return res.status(404).json({ error: " Post not found" });
     }
-    return res.status(200).json(post)
+    return res.status(200).json(post);
   } catch (error) {
     console.error(`Error in get by id post controller:${error.message}`);
     return res.status(500).json({ error: "Internal server error" });
   }
 };
 //update post
-export const updatePost = async (req, res) => {};
+export const updatePost = async (req, res) => {
+  try {
+    //get post id
+    const { id } = req.params;
+    //get new content for the post
+    const { content, title, category } = req.body;
+    let { image } = req.body;
+
+    //get user authenticated
+    const userId = req.user._id.toString();
+
+    //the find post by id
+    const post = await Post.findById(id);
+    if (!post) {
+      return res.status(404).json({ error: "Post not found" });
+    }
+
+    //check if the authenticated user is the author of  post
+    if (post.author.toString() !== userId) {
+      return res
+        .status(403)
+        .json({ error: "Unauthorized to update  this post" });
+    }
+    //validate update: at least one field must be provided
+    if (!content && !title && !category && !image) {
+      return res
+        .status(400)
+        .json({ error: "At least one field must be update" });
+    }
+    //new image upload
+    if (image && image !== post.image) {
+      const uploadedImage = await cloudinary.uploader.upload(image);
+      image = uploadedImage.secure_url;
+    }
+    const updatedPost = await Post.findByIdAndUpdate(
+      id,
+      { title, content, category, image },
+      { new: true ,runValidators:true}
+    );
+    return res.status(200).json(updatePost)
+  } catch (error) {
+    console.error(`Error in update post controller:${error.message}`);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
 //delete post
 export const deletePost = async (req, res) => {};
 //get user post
