@@ -1,8 +1,6 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import { generateTokenAndSetCookie } from "../utils/generateTokenAndSetCookie.js";
-import { json } from "express";
-
 export const test = (req, res) => {
   res.json({ message: "api is working properly" });
 };
@@ -113,3 +111,4 @@ export const logout = (req, res) => {
     return res.status(500).json({ error: "internal server error" });
   }
 };
+
