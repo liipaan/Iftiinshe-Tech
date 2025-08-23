@@ -31,7 +31,7 @@ export const createPost = async (req, res) => {
       title,
       category,
       author: userId,
-      image
+      image,
     });
     //let's save the post
     await newPost.save();
@@ -43,7 +43,23 @@ export const createPost = async (req, res) => {
   }
 };
 //get All post
-export const getAllPost = async (req, res) => {};
+export const getAllPost = async (req, res) => {
+  try {
+    //1.get all posts
+    const posts = await Post.find()
+      .sort({ createdAt: -1 })
+      .populate({ path: "author",select:"-password" });
+    //check result
+    if (posts === 0) {
+      return res.status(200).json([]);
+    }
+    //return posts
+    return res.status(200).json(posts);
+  } catch (error) {
+    console.error(`Error in getAll post controller:${error.message}`);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
 //get post
 export const getPostById = async (req, res) => {};
 //update post
