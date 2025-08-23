@@ -148,4 +148,19 @@ export const deletePost = async (req, res) => {
   }
 };
 //get user post
-export const getUserPost = async (req, res) => {};
+export const getUserPost = async (req, res) => {
+  try {
+    const { username } = req.params;
+    const user = await User.findOne({ username });
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+    const posts = await Post.find({ author: user._id })
+      .sort({ createdAt: -1 })
+      .populate({ path: "author" ,select:"-password"});
+      res.status(200).json(posts)
+  } catch (error) {
+    console.error(`Error in getUsers post controller:${error.message}`);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
