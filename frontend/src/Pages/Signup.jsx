@@ -20,8 +20,8 @@ const SignUp = () => {
       </div>
       {/* right bottom */}
       <div className="flex-1">
-        <h2 className="text-2xl font-semibold text-slate-700">SignUp</h2>
-        <form className="text-xl flex flex-col gap-5 text-slate-800 bg-slate-300 p-4 rounded-lg hover:shadow-lg hover:translate-y-1 duration-500">
+        <h2 className="text-2xl font-semibold text-slate-700 text-center mb-2">SignUp</h2>
+        <form className="text-xl flex flex-col gap-5 text-slate-800 bg-slate-300 p-4 rounded-lg hover:shadow-lg">
           <Input
             label="Fullname"
             icon={<FaUser size={25} />}
@@ -52,7 +52,7 @@ const SignUp = () => {
           >
             SignUp
           </button>
-          <div>
+          <div >
             <p>
               Already have an account!
               <Link

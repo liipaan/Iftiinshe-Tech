@@ -7,10 +7,11 @@ import BlogPost from "./Pages/BlogPost";
 import SignIn from "./Pages/SignIn";
 import Dashboard from "./Pages/Dashboard";
 import { Navigate } from "react-router-dom";
-import SignUp from "./Pages/SignUp";
+import SignUp from "./Pages/Signup";
 import PostList from "./Pages/PostList";
 import CreatePost from "./Pages/CreatePost";
 import EditPost from "./Pages/EditPost"
+import Footer from "./components/Footer";
 const currentUser = false;
 const App = () => {
   return (
@@ -37,6 +38,7 @@ const App = () => {
         <Route path="edit-post:id" element={<EditPost/>}/>
         </Route>
       </Routes>
+      <Footer/>
     </div>
   );
 };

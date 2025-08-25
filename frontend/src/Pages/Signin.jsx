@@ -21,8 +21,8 @@ const SignIn = () => {
 
       {/* right bottom */}
       <div className="flex-1">
-        <h2 className="text-2xl font-semibold text-slate-700">SignIn</h2>
-        <form className="text-xl flex flex-col gap-5 text-slate-800 bg-slate-300 p-4 rounded-lg hover:shadow-lg hover:translate-y-1 duration-500">
+        <h2 className="text-2xl font-semibold text-slate-700 text-center mb-2">SignIn</h2>
+        <form className="text-xl flex flex-col gap-5 text-slate-800 bg-slate-300 p-4 rounded-lg hover:shadow-lg">
          <Input label="Username"placeholder="Enter your username" icon={<FaUser />}/>
          <Input label="Password" icon={<TbLockPassword/>} placeholder="Enter Your Password" type="Password" />
           <button type="submit" className="w-full px-4 py-2 text-white bg-slate-800 rounded-lg hover:bg-slate-700 transition-all duration-500">SignIn</button>
