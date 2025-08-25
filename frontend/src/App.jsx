@@ -11,10 +11,10 @@ import SignUp from "./Pages/SignUp";
 import PostList from "./Pages/PostList";
 import CreatePost from "./Pages/CreatePost";
 import EditPost from "./Pages/EditPost"
-const currentUser = true;
+const currentUser = false;
 const App = () => {
   return (
-    <div>
+    <div className="font-mono">
       <NavBar />
       <Routes>
         <Route path="/" element={<HomePage />} />
