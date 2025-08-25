@@ -4,7 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import Contact from "./Pages/Contact";
 import Blogs from "./Pages/Blog";
 import BlogPost from "./Pages/BlogPost";
-import SignIn from "./Pages/SignIn";
+import SignIn from "./Pages/Signin";
 import Dashboard from "./Pages/Dashboard";
 import { Navigate } from "react-router-dom";
 import SignUp from "./Pages/Signup";

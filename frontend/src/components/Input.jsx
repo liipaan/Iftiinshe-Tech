@@ -9,7 +9,8 @@ const Input = ({ type, icon, label, placeholder, value, onChange }) => {
       <label className="block my-2">{label}</label>
       <div className="flex items-center border border-slate-400 rounded px-4">
         {icon}
-        <input
+        <input value={value}
+        onChange={onChange}
           type={
             type === "Password"
               ? isPasswordHidden
