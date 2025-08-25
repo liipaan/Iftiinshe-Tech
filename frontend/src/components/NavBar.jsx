@@ -4,6 +4,7 @@ const styles = {
 import { useState } from "react";
 import { RiCloseLargeFill } from "react-icons/ri";
 import { GiHamburgerMenu } from "react-icons/gi";
+import{Link} from "react-router-dom"
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
@@ -16,24 +17,24 @@ const NavBar = () => {
         {/* navbar for large screens */}
         <ul className="hidden md:flex space-x-6">
           <li>
-            <a href="#" className={styles.link}>
+            <Link to="/" className={styles.link}>
               Home
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" className={styles.link}>
+            <Link to="/blogs"  className={styles.link}>
               Blogs
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" className={styles.link}>
+            <Link to="/contact" className={styles.link}>
               Contact
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" className={styles.link}>
+            <Link to="/signIn"  className={styles.link}>
               SignIn
-            </a>
+            </Link>
           </li>
         </ul>
         {/* toggle menu button */}
@@ -50,24 +51,24 @@ const NavBar = () => {
       {isMenuOpen && (
         <ul className="md:hidden flex flex-col space-y-6 mt-4 text-center">
           <li>
-            <a href="#" className={`${styles.link} block`}>
+            <Link to="/" className={`${styles.link} block`}>
               Home
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" className={`${styles.link} block`}>
+            <Link to="/blogs" className={`${styles.link} block`}>
               Blogs
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" className={`${styles.link} block`}>
+            <Link to="/contact" className={`${styles.link} block`}>
               Contact
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" className={`${styles.link} block`}>
+            <Link to="/signIn" className={`${styles.link} block`}>
               SignIn
-            </a>
+            </Link>
           </li>
         </ul>
       )}
