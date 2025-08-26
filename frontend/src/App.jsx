@@ -12,8 +12,11 @@ import PostList from "./Pages/PostList";
 import CreatePost from "./Pages/CreatePost";
 import EditPost from "./Pages/EditPost"
 import Footer from "./components/Footer";
-const currentUser = false;
+import { useSelector } from "react-redux";
+
 const App = () => {
+  const currentUser = useSelector((state)=>state.currentUser);
+
   return (
     <div className="font-mono">
       <NavBar />

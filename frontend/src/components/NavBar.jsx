@@ -4,8 +4,10 @@ const styles = {
 import { useState } from "react";
 import { RiCloseLargeFill } from "react-icons/ri";
 import { GiHamburgerMenu } from "react-icons/gi";
-import{Link} from "react-router-dom"
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 const NavBar = () => {
+  const currentUser = useSelector((state) => state.currentUser);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
     <nav className="bg-slate-800 p-3 text-white selection-none sticky top-0">
@@ -22,7 +24,7 @@ const NavBar = () => {
             </Link>
           </li>
           <li>
-            <Link to="/blogs"  className={styles.link}>
+            <Link to="/blogs" className={styles.link}>
               Blogs
             </Link>
           </li>
@@ -31,21 +33,33 @@ const NavBar = () => {
               Contact
             </Link>
           </li>
-          <li>
-            <Link to="/signIn"  className={styles.link}>
-              SignIn
-            </Link>
-          </li>
+          {!currentUser && (
+            <li>
+              <Link to="/signIn" className={styles.link}>
+                SignIn
+              </Link>
+            </li>
+          )}
+          {currentUser && (
+            <li>
+              <Link to="/Dashboard" className={styles.link}>
+               Dashboard
+              </Link>
+            </li>
+          )}
+
         </ul>
         {/* toggle menu button */}
-        <button onClick={()=>setIsMenuOpen(!isMenuOpen)} className="md:hidden">
-           {isMenuOpen ? (
-          <RiCloseLargeFill size={20} />
-        ) : (
-          <GiHamburgerMenu size={20} />
-        )}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden"
+        >
+          {isMenuOpen ? (
+            <RiCloseLargeFill size={20} />
+          ) : (
+            <GiHamburgerMenu size={20} />
+          )}
         </button>
-       
       </div>
       {/* navbar for small screens */}
       {isMenuOpen && (
@@ -65,11 +79,20 @@ const NavBar = () => {
               Contact
             </Link>
           </li>
-          <li>
-            <Link to="/signIn" className={`${styles.link} block`}>
-              SignIn
-            </Link>
-          </li>
+          {!currentUser && (
+            <li>
+              <Link to="/signIn" className={`${styles.link} block`}>
+                SignIn
+              </Link>
+            </li>
+          )}
+           {currentUser && (
+            <li>
+              <Link to="/Dashboard" className={`${styles.link} block`}>
+               Dashboard
+              </Link>
+            </li>
+          )}
         </ul>
       )}
     </nav>
