@@ -10,12 +10,12 @@ import { Navigate } from "react-router-dom";
 import SignUp from "./Pages/Signup";
 import PostList from "./Pages/PostList";
 import CreatePost from "./Pages/CreatePost";
-import EditPost from "./Pages/EditPost"
+import EditPost from "./Pages/EditPost";
 import Footer from "./components/Footer";
 import { useSelector } from "react-redux";
 
 const App = () => {
-  const currentUser = useSelector((state)=>state.currentUser);
+  const currentUser = useSelector((state) => state.currentUser);
 
   return (
     <div className="font-mono">
@@ -33,11 +33,14 @@ const App = () => {
           path="/signup"
           element={currentUser ? <Navigate to="/Dashboard" /> : <SignUp />}
         />
-        <Route path="/dashboard" element={currentUser? <Dashboard />:<Navigate to="/signin"/>}>
-        <Route index element ={<Navigate t="posts" replace/>}/>
-        <Route path="posts" element={<PostList/>}/>
-        <Route path="create-post" element={<CreatePost/>}/>
-        <Route path="edit-post:id" element={<EditPost/>}/>
+        <Route
+          path="/dashboard"
+          element={currentUser ? <Dashboard /> : <Navigate to="/signin" />}
+        >
+          <Route index element={<Navigate to="posts" replace />} />
+          <Route path="posts" element={<PostList />} />
+          <Route path="create-post" element={<CreatePost />} />
+          <Route path="edit-post/:id" element={<EditPost />} />
         </Route>
       </Routes>
     </div>
