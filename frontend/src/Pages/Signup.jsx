@@ -6,7 +6,9 @@ import { Link } from "react-router-dom";
 import Input from "../components/Input";
 import { FaUser } from "react-icons/fa";
 import { useDispatch } from "react-redux";
-import { register } from "../redux/api/userSlice";
+import { register } from "../Redux/api/userSlice";
+import NavBar from "../components/NavBar";
+import Footer from "../components/Footer";
 const SignUp = () => {
   const [isPasswordHidden, setIsPasswordHidden] = useState(false);
   const[formData,setFormData]=useState({
@@ -21,6 +23,8 @@ e.preventDefault()
    dispatch(register(formData))
   }
   return (
+    <>
+    <NavBar/>
     <div className="container mx-auto gap-4 max-w-4xl overflow-hidden p-4 flex flex-col md:flex-row items-center justify-around py-20 ">
       {/* left or top */}
       <div className="flex-1">
@@ -87,6 +91,8 @@ e.preventDefault()
         </form>
       </div>
     </div>
+    <Footer/>
+    </>
   );
 };
 

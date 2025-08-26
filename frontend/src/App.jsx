@@ -19,7 +19,6 @@ const App = () => {
 
   return (
     <div className="font-mono">
-      <NavBar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="contact" element={<Contact />} />
@@ -41,7 +40,6 @@ const App = () => {
         <Route path="edit-post:id" element={<EditPost/>}/>
         </Route>
       </Routes>
-      <Footer/>
     </div>
   );
 };

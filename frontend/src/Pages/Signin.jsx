@@ -7,6 +7,8 @@ import Input from "../components/Input";
 import { FaUser } from "react-icons/fa";
 import {useDispatch} from "react-redux"
 import { login } from "../Redux/api/userSlice";
+import NavBar from "../components/NavBar";
+import Footer from "../components/Footer";
 const SignIn = () => {
   const [isPasswordHidden, setIsPasswordHidden] = useState(false);
   const [formData, setFormData] = useState({
@@ -20,6 +22,8 @@ dispatch(login(formData))
 }
 
   return (
+    <>
+    <NavBar/>
     <div className="container mx-auto gap-4 max-w-4xl overflow-hidden p-4 flex flex-col md:flex-row items-center justify-around py-20 ">
       {/* left or top */}
       <div className="flex-1">
@@ -72,6 +76,8 @@ dispatch(login(formData))
         </form>
       </div>
     </div>
+    <Footer/>
+    </>
   );
 };
 
