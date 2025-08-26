@@ -17,7 +17,14 @@ const PostList = () => {
     fetchPosts();
   }, [currentUser]);
 
+  //delete post
+  const deletePost = (id) => {
+    fetch(`/api/post/${id}`,{method:"DELETE"}).then((res)=>res.json()).then(()=>{
+      setPosts(posts.filter((post)=>post._id!==id))
+    })
+  };
   if (posts.length < 1) return <h1>loading</h1>;
+  console.log(posts)
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-semibold text-slate-600 hidden md:block">
@@ -47,7 +54,10 @@ const PostList = () => {
               >
                 <FiEdit size={20} className="text-slate-600" />
               </Link>
-              <button className="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+              <button
+                onClick={deletePost(post._id)}
+                className="p-2 hover:bg-gray-200 rounded-lg transition-colors"
+              >
                 <FaRegTrashAlt size={20} className="text-red-900" />
               </button>
             </div>
@@ -64,7 +74,10 @@ const PostList = () => {
                   <FaEdit />
                   Edit
                 </Link>
-                <button className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-md text-red-900">
+                <button
+                  onClick={deletePost(post._id)}
+                  className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-md text-red-900"
+                >
                   <FaRegTrashAlt />
                   Delete
                 </button>
