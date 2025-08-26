@@ -4,7 +4,7 @@ import { FiEdit } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import moment from 'moment'
+import moment from "moment";
 const PostList = () => {
   const currentUser = useSelector((state) => state.currentUser);
   const [posts, setPosts] = useState([]);
@@ -17,7 +17,7 @@ const PostList = () => {
     fetchPosts();
   }, [currentUser]);
 
-  if(posts.length<1) return <h1>loading</h1>
+  if (posts.length < 1) return <h1>loading</h1>;
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-semibold text-slate-600 hidden md:block">
@@ -29,7 +29,10 @@ const PostList = () => {
 
         {/* post lists */}
         {posts.map((post) => (
-          <div key={post._id} className="p-4 border-r border-l border-blue-900 flex items-center gap-4 justify-between hover:bg-slate-50 transition-colors">
+          <div
+            key={post._id}
+            className="p-4 border-r border-l border-blue-900 flex items-center gap-4 justify-between hover:bg-slate-50 transition-colors"
+          >
             <div className="flex-1">
               <h3 className="text-xl font-semibold">{post.title}</h3>
               <p className="text-slate-700">
