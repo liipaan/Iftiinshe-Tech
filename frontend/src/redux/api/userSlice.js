@@ -1,8 +1,11 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import {
+  createSlice,
+  createAsyncThunk,
+} from "@reduxjs/toolkit";
 
 //signin /login
 
-export const login = createAsyncThunk("user/login", async (userInfo) => {
+export const login = createAsyncThunk("user/login", async (userInfo,{rejectWithValue }) => {
   const res = await fetch("/api/auth/login", {
     method: "POST",
     headers: {
@@ -10,26 +13,52 @@ export const login = createAsyncThunk("user/login", async (userInfo) => {
     },
     body: JSON.stringify(userInfo),
   });
-  return await res.json();
-});
-const getInitialState=()=>{
-  if(typeof window !=="undefined"){
-    const storedUser=localStorage.getItem("user")
-    return{
-      currentUser:storedUser?JSON.parse(storedUser):null,
-      status:"idle",
-      error:null
+   const data = await res.json();
+    if (!res.ok || data.error) {
+      return rejectWithValue(data.error || "Login  failed");
     }
+    return data;
+ 
+});
+
+//Register
+
+export const register = createAsyncThunk(
+  "user/register",
+  async (userInfo, { rejectWithValue }) => {
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userInfo),
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      return rejectWithValue(data.error || "Registeration failed");
+    }
+    return data;
   }
-  return{
+);
+
+const getInitialState = () => {
+  if (typeof window !== "undefined") {
+    const storedUser = localStorage.getItem("user");
+    return {
+      currentUser: storedUser ? JSON.parse(storedUser) : null,
+      status: "idle",
+      error: null,
+    };
+  }
+  return {
     currentUser: null,
-  status: "idle",
-  error: null,
-  }
-}
+    status: "idle",
+    error: null,
+  };
+};
 export const userSlice = createSlice({
   name: "user",
-  initialState:getInitialState(),
+  initialState: getInitialState(),
   reducers: {},
   extraReducers: (builder) => {
     builder
@@ -41,7 +70,17 @@ export const userSlice = createSlice({
         localStorage.setItem("user", JSON.stringify(action.payload));
       })
       .addCase(login.rejected, (state, action) => {
-        state.status="failed"
+        state.status = "failed";
+        state.error = action.error.message;
+      }).addCase(register.pending, (state) => {
+        (state.status = "loading"), (state.error = null);
+      })
+      .addCase(register.fulfilled, (state, action) => {
+        (state.status = "success"), (state.currentUser = action.payload);
+        localStorage.setItem("user", JSON.stringify(action.payload));
+      })
+      .addCase(register.rejected, (state, action) => {
+        state.status = "failed";
         state.error = action.error.message;
       });
   },
