@@ -137,7 +137,7 @@ const EditPost = () => {
             Blog Content:
           </label>
           <ReactQuill
-            onChange={(content) => setFormdata({ ...formdata, content })}
+            onChange={(value)=>setFormdata((prev)=>({...prev,content:value}))}
             value={formdata.content}
             theme="snow"
             className="mb-12 "

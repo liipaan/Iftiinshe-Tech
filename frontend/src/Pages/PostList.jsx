@@ -42,7 +42,7 @@ const PostList = () => {
             <div className="flex-1">
               <h3 className="text-xl font-semibold">{post.title}</h3>
               <p className="text-slate-700">
-                Published On {moment(post.createdAt).format("d-MM-YYYY")}
+                Published On {moment(post.createdAt).format("DD-MM-YYYY")}
               </p>
             </div>
             {/* desktop action button */}
