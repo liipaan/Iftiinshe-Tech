@@ -39,7 +39,7 @@ const EditPost = () => {
       },
       body: JSON.stringify(formdata),
     });
-    
+
     const data = await res.json();
     navigate(`/blogs/${data._id}`);
   };
@@ -137,7 +137,9 @@ const EditPost = () => {
             Blog Content:
           </label>
           <ReactQuill
-            onChange={(value)=>setFormdata((prev)=>({...prev,content:value}))}
+            onChange={(value) =>
+              setFormdata((prev) => ({ ...prev, content: value }))
+            }
             value={formdata.content}
             theme="snow"
             className="mb-12 "

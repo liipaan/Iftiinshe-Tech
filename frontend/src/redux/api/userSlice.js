@@ -1,25 +1,24 @@
-import {
-  createSlice,
-  createAsyncThunk,
-} from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 //signin /login
 
-export const login = createAsyncThunk("user/login", async (userInfo,{rejectWithValue }) => {
-  const res = await fetch("/api/auth/login", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(userInfo),
-  });
-   const data = await res.json();
+export const login = createAsyncThunk(
+  "user/login",
+  async (userInfo, { rejectWithValue }) => {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userInfo),
+    });
+    const data = await res.json();
     if (!res.ok || data.error) {
       return rejectWithValue(data.error || "Login  failed");
     }
     return data;
- 
-});
+  }
+);
 
 //Register
 
@@ -41,6 +40,16 @@ export const register = createAsyncThunk(
   }
 );
 
+//3.logout
+export const signout = createAsyncThunk("user/logout", async () => {
+  const res = await fetch("/api/auth/logout", {
+    method: "POST",
+  });
+  const data = await res.json();
+
+  localStorage.removeItem("user");
+  return data;
+});
 const getInitialState = () => {
   if (typeof window !== "undefined") {
     const storedUser = localStorage.getItem("user");
@@ -72,7 +81,8 @@ export const userSlice = createSlice({
       .addCase(login.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
-      }).addCase(register.pending, (state) => {
+      })
+      .addCase(register.pending, (state) => {
         (state.status = "loading"), (state.error = null);
       })
       .addCase(register.fulfilled, (state, action) => {
@@ -82,6 +92,11 @@ export const userSlice = createSlice({
       .addCase(register.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
+      })
+      .addCase(signout.fulfilled, (state, action) => {
+        (state.status = "success"),
+          (state.error = null),
+          (state.currentUser = null);
       });
   },
 });
