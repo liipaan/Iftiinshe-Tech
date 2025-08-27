@@ -5,6 +5,7 @@ import connectMongoDB from "./db/connectDb.js";
 import postRouter from "./routes/post.route.js";
 import cookieParser from "cookie-parser";
 import { v2 as cloudinary } from "cloudinary";
+import e from "express";
 dotenv.config();
 
 //cloudinary configuration
@@ -14,6 +15,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 const app = express();
+app.use(express.json({limit:"10mb"}))
 app.use(cookieParser());
 app.use(express.json());
 app.use("/api/auth", authRouter);

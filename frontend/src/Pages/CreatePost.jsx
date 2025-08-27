@@ -1,11 +1,18 @@
 import { useRef, useState } from "react";
 import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
+import{useNavigate} from "react-router-dom"
 const CreatePost = () => {
+
   const [image, setImage] = useState(null);
   const [formdata, setFormdata] = useState({
+    title:"",
+    content:"",
+    category:"",
     image: "",
   });
+  const navigate=useNavigate()
+  console.log(formdata)
   const fileInputRef = useRef(null);
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -21,6 +28,18 @@ const CreatePost = () => {
       reader.readAsDataURL(file);
     }
   };
+  const handleSubmit=async(e)=>{
+    e.preventDefault()
+    const res=await fetch("/api/post/create",{
+      method:"POST",
+      headers:{
+        "Content-type":"application/json"
+      },
+      body:JSON.stringify(formdata)
+    })
+    const data=await res.json()
+    navigate(`/blogs/${data._id}`)
+  }
   return (
     <div className="p-4 flex-1 max-w-4xl mx-auto">
       {/* header */}
@@ -34,13 +53,15 @@ const CreatePost = () => {
       </div>
 
       {/* form  create */}
-      <form className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
         {/* title input */}
         <div className="space-y-2">
           <label className="block  font-medium text-gray-700" htmlFor="title">
             Title:
           </label>
           <input
+          onChange={(e)=>setFormdata({...formdata,title:e.target.value})}
+          value={formdata.title}
             type="text"
             className="w-full px-4 py-2 text-base border border-slate-300 rounded-md focus:ring-2 focus:outline-0 focus:border-slate-500"
             placeholder="Enter your post title"
@@ -52,6 +73,8 @@ const CreatePost = () => {
             Category:
           </label>
           <input
+          onChange={(e)=>setFormdata({...formdata,category:e.target.value})}
+          value={formdata.category}
             type="text"
             className="w-full px-4 py-2 text-base border border-slate-300 rounded-md focus:ring-2 focus:outline-0 focus:border-slate-500"
             placeholder="Eg. Tech,Cyper ,programming"
@@ -89,6 +112,8 @@ const CreatePost = () => {
             Blog Content:
           </label>
           <ReactQuill
+          onChange={(content)=>setFormdata({...formdata,content})}
+          value={formdata.content}
           theme="snow"
             className="mb-12 "
             placeholder="Start writing your blog post.."
