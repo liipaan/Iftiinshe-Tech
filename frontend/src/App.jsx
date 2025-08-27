@@ -2,7 +2,7 @@ import HomePage from "./Pages/HomePage";
 import NavBar from "./components/NavBar";
 import { Routes, Route } from "react-router-dom";
 import Contact from "./Pages/Contact";
-import Blogs from "./Pages/Blog";
+import Blog from "./Pages/Blog";
 import BlogPost from "./Pages/BlogPost";
 import SignIn from "./Pages/Signin";
 import Dashboard from "./Pages/Dashboard";
@@ -22,9 +22,8 @@ const App = () => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="contact" element={<Contact />} />
-        <Route path="/blogs" element={<Blogs />} />
-        iHo
-        <Route path="/blogs:id" element={<BlogPost />} />
+        <Route path="/blogs" element={<Blog/>} />
+        <Route path="/blogs/:id" element={<BlogPost />} />
         <Route
           path="/signin"
           element={currentUser ? <Navigate to="/Dashboard" /> : <SignIn />}

@@ -24,7 +24,6 @@ const PostList = () => {
     })
   };
   if (posts.length < 1) return <h1>loading</h1>;
-  console.log(posts)
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-semibold text-slate-600 hidden md:block">
@@ -55,7 +54,7 @@ const PostList = () => {
                 <FiEdit size={20} className="text-slate-600" />
               </Link>
               <button
-                onClick={deletePost(post._id)}
+                 onClick={()=>deletePost(post._id)}
                 className="p-2 hover:bg-gray-200 rounded-lg transition-colors"
               >
                 <FaRegTrashAlt size={20} className="text-red-900" />
@@ -75,7 +74,7 @@ const PostList = () => {
                   Edit
                 </Link>
                 <button
-                  onClick={deletePost(post._id)}
+                  onClick={()=>deletePost(post._id)}
                   className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-md text-red-900"
                 >
                   <FaRegTrashAlt />
