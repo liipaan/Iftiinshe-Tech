@@ -1,21 +1,12 @@
 import { useEffect, useState } from "react";
 import moment from "moment";
-const Hero = () => {
-  const [post, setPost] = useState(null);
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      const res = await fetch("/api/post");
-      const data = await res.json();
-      setPost(data[0]);
-    };
-    fetchPosts();
-  }, []);
+const Hero = ({post}) => {
+ 
   if (!post) {
     return <h1>Loading</h1>;
   }
   return (
-    <section className="relative h-120 md:h-150">
+    <section className="relative h-120 md:h-150 -z-10">
       <img
         className="w-full h-100 md:h-120 rounded-xl"
         src={post.image && post.image}

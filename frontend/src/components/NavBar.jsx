@@ -1,5 +1,5 @@
 const styles = {
-  link: "hover:bg-white hover:text-slate-800 px-2 py-1 rounded-md transition-colors duration-500",
+  link: "hover:bg-white hover:text-slate-800 px-2 py-1 rounded-md transition-colors duration-500 z-150",
 };
 import { useState } from "react";
 import { RiCloseLargeFill } from "react-icons/ri";
