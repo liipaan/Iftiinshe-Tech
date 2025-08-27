@@ -11,7 +11,7 @@ const HopePage = () => {
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const res = await fetch("/api/post");
+      const res = await fetch("/api/post?limit=6");
       const data = await res.json();
       setPost(data[0]);
       setPosts(data);

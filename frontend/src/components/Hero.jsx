@@ -8,7 +8,7 @@ const Hero = ({post}) => {
   return (
     <section className="relative h-120 md:h-150 -z-10">
       <img
-        className="w-full h-100 md:h-120 rounded-xl"
+        className="w-full h-100 md:h-120 rounded-xl object-cover"
         src={post.image && post.image}
         alt=""
       />

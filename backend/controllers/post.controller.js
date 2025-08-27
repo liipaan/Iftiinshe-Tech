@@ -1,6 +1,7 @@
 import User from "../models/user.model.js";
 import Post from "../models/post.model.js";
 import { v2 as cloudinary } from "cloudinary";
+import { Query } from "mongoose";
 //create post
 export const createPost = async (req, res) => {
   try {
@@ -46,8 +47,11 @@ export const createPost = async (req, res) => {
 export const getAllPost = async (req, res) => {
   try {
     //1.get all posts
+    //get limit from the query parameters
+    const limit = parseInt(req.query.limit) || 6;
     const posts = await Post.find()
       .sort({ createdAt: -1 })
+      .limit(limit)
       .populate({ path: "author", select: "-password" });
     //check result
     if (posts === 0) {
@@ -157,8 +161,8 @@ export const getUserPost = async (req, res) => {
     }
     const posts = await Post.find({ author: user._id })
       .sort({ createdAt: -1 })
-      .populate({ path: "author" ,select:"-password"});
-      res.status(200).json(posts)
+      .populate({ path: "author", select: "-password" });
+    res.status(200).json(posts);
   } catch (error) {
     console.error(`Error in getUsers post controller:${error.message}`);
     return res.status(500).json({ error: "Internal server error" });
