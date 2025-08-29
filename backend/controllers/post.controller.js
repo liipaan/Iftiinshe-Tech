@@ -49,16 +49,19 @@ export const getAllPost = async (req, res) => {
     //1.get all posts
     //get limit from the query parameters
     const limit = parseInt(req.query.limit) || 6;
+    const skip = parseInt(req.query.skip) || 0;
     const posts = await Post.find()
       .sort({ createdAt: -1 })
+      .skip(skip)
       .limit(limit)
       .populate({ path: "author", select: "-password" });
     //check result
-    if (posts === 0) {
+    if (posts.length === 0) {
       return res.status(200).json([]);
     }
+    const totalPosts=await Post.countDocuments()
     //return posts
-    return res.status(200).json(posts);
+    return res.status(200).json({posts,skip,limit,totalPosts});
   } catch (error) {
     console.error(`Error in getAll post controller:${error.message}`);
     return res.status(500).json({ error: "Internal server error" });

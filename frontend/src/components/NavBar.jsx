@@ -10,7 +10,7 @@ const NavBar = () => {
   const currentUser = useSelector((state) => state.currentUser);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
-    <nav className="bg-slate-800 p-3 text-white selection-none sticky top-0">
+    <nav className="bg-slate-800 z-150 p-3 text-white selection-none sticky top-0">
       <div className=" flex justify-between items-center mx-auto container">
         <span className="text-xl md:text-3xl font-semibold">
           Iftiinshe Tech

@@ -13,8 +13,8 @@ const HopePage = () => {
     const fetchPosts = async () => {
       const res = await fetch("/api/post?limit=6");
       const data = await res.json();
-      setPost(data[0]);
-      setPosts(data);
+      setPost(data.posts[0]);
+      setPosts(data.posts);
     };
     fetchPosts();
   }, []);
