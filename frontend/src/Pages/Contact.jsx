@@ -16,7 +16,7 @@ const Contacts = () => {
         <div className="w-full hidden md:block md:w-1/2">
           <img
             src="contact-image.png"
-            className="w-full h-[400px] rounded"
+            className="w-full h-auto rounded"
             alt=""
           />
         </div>
