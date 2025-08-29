@@ -13,7 +13,7 @@ import CreatePost from "./Pages/CreatePost";
 import EditPost from "./Pages/EditPost";
 import Footer from "./components/Footer";
 import { useSelector } from "react-redux";
-
+import Profile from "./Pages/Profile";
 const App = () => {
   const currentUser = useSelector((state) => state.currentUser);
 
@@ -40,6 +40,7 @@ const App = () => {
           <Route path="posts" element={<PostList />} />
           <Route path="create-post" element={<CreatePost />} />
           <Route path="edit-post/:id" element={<EditPost />} />
+          <Route path="profile" element={<Profile/>} />
         </Route>
       </Routes>
     </div>

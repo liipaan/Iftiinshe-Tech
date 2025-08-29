@@ -27,7 +27,7 @@ const BlogPost = () => {
           <span>{moment(post.createdAt).format("MMMM,DD YYY")}</span>
         </p>
         <img className="w-full rounded shadow my-4" src={post.image&&post.image} alt="" />
-        <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{__html:post.content}}></div>
+        <div className="prose prose-slate max-w-none leading-5" dangerouslySetInnerHTML={{__html:post.content}}></div>
       </div>
       <Footer />
     </div>

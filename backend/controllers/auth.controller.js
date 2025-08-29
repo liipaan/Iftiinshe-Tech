@@ -111,4 +111,32 @@ export const logout = (req, res) => {
     return res.status(500).json({ error: "internal server error" });
   }
 };
-
+export const updatedUser = async (req, res) => {
+  try {
+    const { fullname, username, email, password } = req.body;
+    const id = req.user._id;
+    const updateFields = {
+      fullname,
+      username,
+      email,
+    };
+    if (password && password.trim() !== "") {
+      updateFields.password = bcrypt.hashSync(password, 10);
+    }
+    const updatedUser = await User.findByIdAndUpdate(
+      id,
+      { $set: updateFields },
+      { new: true, runValidators: true }
+    ).select("-password");
+    if (!updatedUser) {
+      return res.status(404).json({ message: "User not Found" });
+    }
+    res.status(200).json({
+      message: "Profile update successfully",
+      user: updatedUser,
+    });
+  } catch (error) {
+    console.error("Update user error", error.message);
+    res.status(500).json({ error: "internal server error" });
+  }
+};
