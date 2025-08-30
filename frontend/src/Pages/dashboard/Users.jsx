@@ -9,22 +9,22 @@ const Users = () => {
   const currentUser = useSelector((state) => state.currentUser);
   const [users, setUsers] = useState([]);
 
-   const fetchPosts = () => {
+   const fetchUsers = () => {
       fetch(`/api/users/`)
         .then((res) => res.json())
         .then((data) => setUsers(data));
     };
   useEffect(() => {
    
-    fetchPosts();
+    fetchUsers();
   }, [currentUser]);
 
-  //delete post
-  // const deletePost = (id) => {
-  //   fetch(`/api/post/${id}`,{method:"DELETE"}).then((res)=>res.json()).then(()=>{
-  //     setPosts(posts.filter((post)=>post._id!==id))
-  //   })
-  // };
+  // delete User
+  const deleteUser = (id) => {
+    fetch(`/api/users/${id}`,{method:"DELETE"}).then((res)=>res.json()).then(()=>{
+      setUsers(users.filter((user)=>user._id!==id))
+    })
+  };
   if (users.length < 1) return <h1>loading</h1>;
   return (
     <div className="space-y-4">
@@ -56,7 +56,7 @@ const Users = () => {
                 <FiEdit size={20} className="text-slate-600" />
               </Link> */}
               <button
-                //  onClick={()=>deletePost(post._id)}
+                 onClick={()=>deleteUser(user._id)}
                 className="p-2 hover:bg-gray-200 rounded-lg transition-colors"
               >
                 <FaRegTrashAlt size={20} className="text-red-900" />
@@ -76,7 +76,7 @@ const Users = () => {
                   Edit
                 </Link> */}
                 <button
-                  // onClick={()=>deletePost(post._id)}
+                   onClick={()=>deleteUser(user._id)}
                   className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-md text-red-900"
                 >
                   <FaRegTrashAlt />
