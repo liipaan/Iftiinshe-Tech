@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaUserAlt } from "react-icons/fa";
+import { FaUserAlt, FaUsers } from "react-icons/fa";
 import { FiChevronRight, FiHome } from "react-icons/fi";
 import { IoMdArrowRoundBack } from "react-icons/io";
 import { IoIceCream } from "react-icons/io5";
@@ -7,7 +7,8 @@ import { LuLogOut } from "react-icons/lu";
 import { TbLogs } from "react-icons/tb";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import{signout} from '../redux/api/userSlice'
+//import{signout} from "../redux/api/userSlice"
+import { signout } from "../redux/api/userSlice";
 const SideBar = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -20,6 +21,7 @@ const SideBar = () => {
     { name: "Posts", icon: TbLogs, path: "/dashboard/posts" },
     { name: "Create Post", icon: IoIceCream, path: "/dashboard/create-post" },
     { name: "Profile", icon: FaUserAlt, path: "/dashboard/profile" },
+    { name: "Users", icon: FaUsers, path: "/dashboard/users" },
     { name: "Logout", icon: LuLogOut, action: logout },
   ];
   return (

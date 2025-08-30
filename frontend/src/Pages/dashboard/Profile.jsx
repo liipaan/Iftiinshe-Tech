@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import Input from "../components/Input";
+import Input from "../../components/Input";
 import { CgProfile } from "react-icons/cg";
 import { IoMailOutline } from "react-icons/io5";
 import { TbLockPassword } from "react-icons/tb";

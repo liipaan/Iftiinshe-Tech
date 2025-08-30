@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import connectMongoDB from "./db/connectDb.js";
 import postRouter from "./routes/post.route.js";
 import cookieParser from "cookie-parser";
+import userRouter from "./routes/user.route.js"
 import { v2 as cloudinary } from "cloudinary";
 import e from "express";
 dotenv.config();
@@ -20,6 +21,7 @@ app.use(cookieParser());
 app.use(express.json());
 app.use("/api/auth", authRouter);
 app.use("/api/post", postRouter);
+app.use("/api/users",userRouter)
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, connectMongoDB(), () =>
