@@ -9,6 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 //import{signout} from "../redux/api/userSlice"
 import { signout } from "../redux/api/userSlice";
+import { useSelector } from "react-redux";
 const SideBar = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -16,12 +17,15 @@ const SideBar = () => {
   const logout = () => {
     dispatch(signout());
   };
+  const currentUser = useSelector((state) => state.currentUser);
   const menuItems = [
     { name: "Dashboard", icon: FiHome, path: "/dashboard" },
     { name: "Posts", icon: TbLogs, path: "/dashboard/posts" },
     { name: "Create Post", icon: IoIceCream, path: "/dashboard/create-post" },
     { name: "Profile", icon: FaUserAlt, path: "/dashboard/profile" },
-    { name: "Users", icon: FaUsers, path: "/dashboard/users" },
+    ...(currentUser.isAdmin
+      ? [{ name: "Users", icon: FaUsers, path: "/dashboard/users" }]
+      : []),
     { name: "Logout", icon: LuLogOut, action: logout },
   ];
   return (

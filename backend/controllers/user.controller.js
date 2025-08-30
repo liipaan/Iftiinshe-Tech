@@ -1,7 +1,15 @@
 import User from "../models/user.model.js";
 export const getUsers = async (req, res) => {
   try {
-    //TODO: check if the user is admin
+    //check if the user is admin
+    if (!req.user || !req.user.isAdmin) {
+      res
+        .status(403)
+        .json({
+          success: false,
+          message: "You are not authorized to view users list",
+        });
+    }
     //fetch users
     const users = await User.find().select("-password");
     if (users.length > 0) {
