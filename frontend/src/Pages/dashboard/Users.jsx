@@ -9,27 +9,53 @@ const Users = () => {
   const currentUser = useSelector((state) => state.currentUser);
   const [users, setUsers] = useState([]);
 
-   const fetchUsers = () => {
-      fetch(`/api/users/`)
-        .then((res) => res.json())
-        .then((data) => setUsers(data));
-    };
+  const fetchUsers = () => {
+    fetch(`/api/users/`)
+      .then((res) => res.json())
+      .then((data) => setUsers(data));
+  };
   useEffect(() => {
-   
     fetchUsers();
   }, [currentUser]);
 
+  console.log(users);
   // delete User
   const deleteUser = (id) => {
-    fetch(`/api/users/${id}`,{method:"DELETE"}).then((res)=>res.json()).then(()=>{
-      setUsers(users.filter((user)=>user._id!==id))
-    })
+    fetch(`/api/users/${id}`, { method: "DELETE" })
+      .then((res) => res.json())
+      .then(() => {
+        setUsers(users.filter((user) => user._id !== id));
+      });
+  };
+  //updated role
+  const updateRole = async ({ id, isAdmin, isActivated }) => {
+    const res = await fetch(`/api/users/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ isAdmin, isActivated: isActivated }),
+    });
+    const data = await res.json();
+    fetchUsers();
+  };
+  //updated status
+  const updateStatus = async ({ id, isAdmin, isActivated }) => {
+    const res = await fetch(`/api/users/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ isAdmin, isActivated }),
+    });
+    const data = await res.json();
+    fetchUsers();
   };
   if (users.length < 1) return <h1>loading</h1>;
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-semibold text-slate-600 hidden md:block">
-       Manage Users
+        Manage Users
       </h2>
 
       <div className="space-y-4">
@@ -49,14 +75,66 @@ const Users = () => {
             </div>
             {/* desktop action button */}
             <div className="hidden md:flex gap-2">
-              {/* <Link
-                to={`/dashboard/edit-post/${post._id}`}
-                className="p-2 hover:bg-gray-200 rounded-lg transition-colors"
-              >
-                <FiEdit size={20} className="text-slate-600" />
-              </Link> */}
+              <div className="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                {user.isAdmin ? (
+                  <button
+                    onClick={() =>
+                      updateRole({
+                        id: user._id,
+                        isAdmin: false,
+                        isActivated: user.isActivated,
+                      })
+                    }
+                    className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+                  >
+                    Demote to User
+                  </button>
+                ) : (
+                  <button
+                    onClick={() =>
+                      updateRole({
+                        id: user._id,
+                        isAdmin: true,
+                        isActivated: user.isActivated,
+                      })
+                    }
+                    className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600"
+                  >
+                    Grant Admin
+                  </button>
+                )}
+              </div>
+              <div className="p-2 hover:bg-gray-200 rounded-lg transition-colors">
+                {user.isActivated ? (
+                  <button
+                    onClick={() =>
+                      updateStatus({
+                        id: user._id,
+                        isAdmin: user.isAdmin,
+                        isActivated: false,
+                      })
+                    }
+                    className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+                  >
+                    Disable
+                  </button>
+                ) : (
+                  <button
+                    onClick={() =>
+                      updateStatus({
+                        id: user._id,
+                        isAdmin: user.isAdmin,
+                        isActivated: true,
+                      })
+                    }
+                    className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+                  >
+                    Enable
+                  </button>
+                )}
+              </div>
               <button
-                 onClick={()=>deleteUser(user._id)}
+                onClick={() => deleteUser(user._id)}
                 className="p-2 hover:bg-gray-200 rounded-lg transition-colors"
               >
                 <FaRegTrashAlt size={20} className="text-red-900" />
@@ -68,15 +146,62 @@ const Users = () => {
                 <BiDotsVerticalRounded size={24} />
               </button>
               <div className="hidden group-hover:flex absolute top-8 right-0 flex-col gap-2 bg-white border-slate-200 rounded-lg shadow-lg p-2 w-32">
-                {/* <Link
-                  to={`/dashboard/edit-post/${post._id}`}
-                  className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-md  "
-                >
-                  <FaEdit />
-                  Edit
-                </Link> */}
+                {user.isAdmin ? (
+                  <button
+                    onClick={() =>
+                      updateRole({
+                        id: user._id,
+                        isAdmin: false,
+                        isActivated: user.isActivated,
+                      })
+                    }
+                    className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+                  >
+                    Demote to User
+                  </button>
+                ) : (
+                  <button
+                    onClick={() =>
+                      updateRole({
+                        id: user._id,
+                        isAdmin: true,
+                        isActivated: user.isActivated,
+                      })
+                    }
+                    className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600"
+                  >
+                    Grant Admin
+                  </button>
+                )}
+                {user.isActivated ? (
+                  <button
+                    onClick={() =>
+                      updateStatus({
+                        id: user._id,
+                        isAdmin: user.isAdmin,
+                        isActivated: false,
+                      })
+                    }
+                    className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+                  >
+                    Disable
+                  </button>
+                ) : (
+                  <button
+                    onClick={() =>
+                      updateStatus({
+                        id: user._id,
+                        isAdmin: user.isAdmin,
+                        isActivated: true,
+                      })
+                    }
+                    className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+                  >
+                    Enable
+                  </button>
+                )}
                 <button
-                   onClick={()=>deleteUser(user._id)}
+                  onClick={() => deleteUser(user._id)}
                   className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-md text-red-900"
                 >
                   <FaRegTrashAlt />

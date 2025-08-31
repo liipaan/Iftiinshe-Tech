@@ -5,7 +5,7 @@ import Contact from "./Pages/Contact";
 import Blog from "./Pages/Blog";
 import BlogPost from "./Pages/BlogPost";
 import SignIn from "./Pages/Signin";
-import Dashboard from './Pages/dashboard/Dashboard'
+import Dashboard from "./Pages/dashboard/Dashboard";
 import { Navigate } from "react-router-dom";
 import SignUp from "./Pages/Signup";
 import PostList from "./Pages/PostList";
@@ -23,7 +23,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="contact" element={<Contact />} />
-        <Route path="/blogs" element={<Blog/>} />
+        <Route path="/blogs" element={<Blog />} />
         <Route path="/blogs/:id" element={<BlogPost />} />
         <Route
           path="/signin"
@@ -41,8 +41,9 @@ const App = () => {
           <Route path="posts" element={<PostList />} />
           <Route path="create-post" element={<CreatePost />} />
           <Route path="edit-post/:id" element={<EditPost />} />
-          <Route path="profile" element={<Profile/>} />
-          <Route path="users" element={<Users/>} />
+          <Route path="profile" element={<Profile />} />
+
+          <Route path="users" element={<Users />} />
         </Route>
       </Routes>
     </div>

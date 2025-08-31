@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Input from "../../components/Input";
 import { CgProfile } from "react-icons/cg";
 import { IoMailOutline } from "react-icons/io5";
 import { TbLockPassword } from "react-icons/tb";
+import { update } from "../../Redux/api/userSlice";
 const Profile = () => {
   const currentUser = useSelector((state) => state.currentUser);
+  const dispatch = useDispatch();
+
   const [formData, setFormData] = useState({
     fullname: "",
     username: "",
@@ -27,14 +30,15 @@ const Profile = () => {
 
   const handleSubmit = async () => {
     e.preventDefault();
-    const res = await fetch(`/api/auth`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    });
-    const data = await res.json();
+    // const res = await fetch(`/api/auth`, {
+    //   method: "PUT",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //   },
+    //   body: JSON.stringify(formData),
+    // });
+    // const data = await res.json();
+    dispatch(update({ id: currentUser._id, userInfo: formData }));
   };
   return (
     <div className="container max-w-xl mx-auto p-4  py-20">
@@ -86,7 +90,10 @@ const Profile = () => {
             setFormData({ ...formData, password: e.target.value })
           }
         />
-        <button type="submit" className="w-full px-4 py-2 text-white bg-slate-800 rounded-lg hover:bg-slate-700 transition-all">
+        <button
+          type="submit"
+          className="w-full px-4 py-2 text-white bg-slate-800 rounded-lg hover:bg-slate-700 transition-all"
+        >
           Save Changes
         </button>
       </form>

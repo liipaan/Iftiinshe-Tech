@@ -19,7 +19,7 @@ export const getUsers = async (req, res) => {
     res.status(500).json({ message: "an error occurred while fetching users" });
   }
 };
-
+//delete user
 export const deleteUser = async (req, res) => {
   try {
     if (!req.user || !req.user.isAdmin) {
@@ -35,5 +35,33 @@ export const deleteUser = async (req, res) => {
     res
       .status(500)
       .json({ message: "an error occurred while delete the  users" });
+  }
+};
+//update user role and status
+
+export const updateUserRoleAndStatus = async (req, res) => {
+  try {
+    const { isAdmin, isActivated } = req.body;
+    const id = req.params.id;
+    const updateFields = {
+      isAdmin,
+      isActivated,
+    };
+    const updatedUser = await User.findByIdAndUpdate(
+      id,
+      { isAdmin, isActivated },
+      { new: true, runValidators: true }
+    ).select("-password");
+    if (!updatedUser) {
+      return res.status(404).json({ message: "User not Found" });
+    }
+    res
+      .status(200)
+      .json({ message: "user updated successfully", user: updatedUser });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "an error occurred while  updating user role  and status",
+    });
   }
 };

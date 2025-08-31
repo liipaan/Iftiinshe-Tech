@@ -39,6 +39,30 @@ export const register = createAsyncThunk(
     return data;
   }
 );
+export const update = createAsyncThunk(
+  "user/update",
+  async ({ id, userInfo }, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`/api/auth/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(userInfo),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        return rejectWithValue(data.error || "Update failed");
+      }
+
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.message || "Something went wrong");
+    }
+  }
+);
 
 //3.logout
 export const signout = createAsyncThunk("user/logout", async () => {
@@ -97,6 +121,23 @@ export const userSlice = createSlice({
         (state.status = "success"),
           (state.error = null),
           (state.currentUser = null);
+      })
+      .addCase(update.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+      .addCase(update.fulfilled, (state, action) => {
+        state.status = "success";
+        state.currentUser = action.payload;
+
+        // ✅ update localStorage
+        if (typeof window !== "undefined") {
+          localStorage.setItem("user", JSON.stringify(action.payload));
+        }
+      })
+      .addCase(update.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.payload || action.error.message;
       });
   },
 });
