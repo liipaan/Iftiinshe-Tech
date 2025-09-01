@@ -2,11 +2,13 @@ import { BiDotsVerticalRounded } from "react-icons/bi";
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { FiEdit } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import moment from "moment";
+import { updateRole } from "../../Redux/api/userSlice";
 const Users = () => {
-  const currentUser = useSelector((state) => state.currentUser);
+  const currentUser = useSelector((state) => state.currentUser.user);
+  const dispatch = useDispatch();
   const [users, setUsers] = useState([]);
 
   const fetchUsers = () => {
@@ -14,11 +16,12 @@ const Users = () => {
       .then((res) => res.json())
       .then((data) => setUsers(data));
   };
+  fetchUsers();
   useEffect(() => {
     fetchUsers();
-  }, [currentUser]);
+  }, []);
 
-  console.log(users);
+  // console.log(users);
   // delete User
   const deleteUser = (id) => {
     fetch(`/api/users/${id}`, { method: "DELETE" })
@@ -28,27 +31,33 @@ const Users = () => {
       });
   };
   //updated role
-  const updateRole = async ({ id, isAdmin, isActivated }) => {
-    const res = await fetch(`/api/users/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ isAdmin, isActivated: isActivated }),
-    });
-    const data = await res.json();
-    fetchUsers();
+  const updateUserRole = async ({ id, isAdmin, isActivated }) => {
+    if (currentUser._id !== id) {
+      const res = await fetch(`/api/users/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ isAdmin, isActivated: isActivated }),
+      });
+      const data = await res.json();
+      fetchUsers();
+    } else {
+      dispatch(updateRole({ id, isAdmin, isActivated }));
+      fetchUsers();
+    }
   };
   //updated status
-  const updateStatus = async ({ id, isAdmin, isActivated }) => {
-    const res = await fetch(`/api/users/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ isAdmin, isActivated }),
-    });
-    const data = await res.json();
+  const updateStatus = ({ id, isAdmin, isActivated }) => {
+    // const res = await fetch(`/api/users/${id}`, {
+    //   method: "PUT",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //   },
+    //   body: JSON.stringify({ isAdmin, isActivated }),
+    // });
+    // const data = await res.json();
+    dispatch(updateRole({ isAdmin, isActivated: isActivated }));
     fetchUsers();
   };
   if (users.length < 1) return <h1>loading</h1>;
@@ -79,7 +88,7 @@ const Users = () => {
                 {user.isAdmin ? (
                   <button
                     onClick={() =>
-                      updateRole({
+                      updateUserRole({
                         id: user._id,
                         isAdmin: false,
                         isActivated: user.isActivated,
@@ -92,7 +101,7 @@ const Users = () => {
                 ) : (
                   <button
                     onClick={() =>
-                      updateRole({
+                      updateUserRole({
                         id: user._id,
                         isAdmin: true,
                         isActivated: user.isActivated,
@@ -149,7 +158,7 @@ const Users = () => {
                 {user.isAdmin ? (
                   <button
                     onClick={() =>
-                      updateRole({
+                      updateUserRole({
                         id: user._id,
                         isAdmin: false,
                         isActivated: user.isActivated,
@@ -162,7 +171,7 @@ const Users = () => {
                 ) : (
                   <button
                     onClick={() =>
-                      updateRole({
+                      updateUserRole({
                         id: user._id,
                         isAdmin: true,
                         isActivated: user.isActivated,

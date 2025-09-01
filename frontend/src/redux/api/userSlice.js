@@ -41,9 +41,9 @@ export const register = createAsyncThunk(
 );
 export const update = createAsyncThunk(
   "user/update",
-  async ({ id, userInfo }, { rejectWithValue }) => {
+  async ({ userInfo }, { rejectWithValue }) => {
     try {
-      const res = await fetch(`/api/auth/${id}`, {
+      const res = await fetch(`/api/auth`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -55,6 +55,30 @@ export const update = createAsyncThunk(
 
       if (!res.ok || data.error) {
         return rejectWithValue(data.error || "Update failed");
+      }
+
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.message || "Something went wrong");
+    }
+  }
+);
+export const updateRole = createAsyncThunk(
+  "user/updateRole",
+  async ({ id, isAdmin, isActivated }, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`/api/users/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ isAdmin, isActivated: isActivated }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        return rejectWithValue(data.error || "Update role failed");
       }
 
       return data;
@@ -99,7 +123,7 @@ export const userSlice = createSlice({
         (state.status = "loading"), (state.error = null);
       })
       .addCase(login.fulfilled, (state, action) => {
-        (state.status = "success"), (state.currentUser = action.payload);
+        (state.status = "success"), (state.currentUser.user = action.payload);
         localStorage.setItem("user", JSON.stringify(action.payload));
       })
       .addCase(login.rejected, (state, action) => {
@@ -110,7 +134,7 @@ export const userSlice = createSlice({
         (state.status = "loading"), (state.error = null);
       })
       .addCase(register.fulfilled, (state, action) => {
-        (state.status = "success"), (state.currentUser = action.payload);
+        (state.status = "success"), (state.currentUser.user = action.payload);
         localStorage.setItem("user", JSON.stringify(action.payload));
       })
       .addCase(register.rejected, (state, action) => {
@@ -120,7 +144,7 @@ export const userSlice = createSlice({
       .addCase(signout.fulfilled, (state, action) => {
         (state.status = "success"),
           (state.error = null),
-          (state.currentUser = null);
+          (state.currentUser.user = null);
       })
       .addCase(update.pending, (state) => {
         state.status = "loading";
@@ -128,7 +152,7 @@ export const userSlice = createSlice({
       })
       .addCase(update.fulfilled, (state, action) => {
         state.status = "success";
-        state.currentUser = action.payload;
+        state.currentUser.user = action.payload;
 
         // ✅ update localStorage
         if (typeof window !== "undefined") {
@@ -136,6 +160,23 @@ export const userSlice = createSlice({
         }
       })
       .addCase(update.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.payload || action.error.message;
+      })
+      .addCase(updateRole.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+      .addCase(updateRole.fulfilled, (state, action) => {
+        state.status = "success";
+        state.currentUser.user = action.payload;
+
+        // ✅ updateRole localStorage
+        if (typeof window !== "undefined") {
+          localStorage.setItem("user", JSON.stringify(action.payload));
+        }
+      })
+      .addCase(updateRole.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload || action.error.message;
       });

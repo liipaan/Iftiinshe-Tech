@@ -13,4 +13,5 @@ router.post("/register", register);
 router.post("/login", login);
 router.post("/logout", logout);
 router.put("/", protectRoute, updatedUser);
+
 export default router;

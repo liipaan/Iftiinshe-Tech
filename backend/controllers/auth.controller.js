@@ -54,8 +54,8 @@ export const register = async (req, res) => {
         fullname: newUser.fullname,
         username: newUser.username,
         email: newUser.email,
-         isAdmin:user.isAdmin,
-      isActivated:user.isActivated
+        isAdmin: user.isAdmin,
+        isActivated: user.isActivated,
       });
     } else {
       return res.status(400).json({ error: "Invalid user data" });
@@ -96,8 +96,8 @@ export const login = async (req, res) => {
       fullname: user.fullname,
       username: user.username,
       email: user.email,
-      isAdmin:user.isAdmin,
-      isActivated:user.isActivated
+      isAdmin: user.isAdmin,
+      isActivated: user.isActivated,
     });
   } catch (error) {
     console.error(`Error login controller:${error.message}`);
@@ -119,11 +119,13 @@ export const updatedUser = async (req, res) => {
   try {
     const { fullname, username, email, password } = req.body;
     const id = req.user._id;
+    console.log("Hello");
     const updateFields = {
       fullname,
       username,
       email,
     };
+
     if (password && password.trim() !== "") {
       updateFields.password = bcrypt.hashSync(password, 10);
     }

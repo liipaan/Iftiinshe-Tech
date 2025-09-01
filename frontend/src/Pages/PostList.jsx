@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import moment from "moment";
 const PostList = () => {
-  const currentUser = useSelector((state) => state.currentUser);
+  const currentUser = useSelector((state) => state.currentUser.user);
   const [posts, setPosts] = useState([]);
   useEffect(() => {
     const fetchPosts = () => {
@@ -19,9 +19,11 @@ const PostList = () => {
 
   //delete post
   const deletePost = (id) => {
-    fetch(`/api/post/${id}`,{method:"DELETE"}).then((res)=>res.json()).then(()=>{
-      setPosts(posts.filter((post)=>post._id!==id))
-    })
+    fetch(`/api/post/${id}`, { method: "DELETE" })
+      .then((res) => res.json())
+      .then(() => {
+        setPosts(posts.filter((post) => post._id !== id));
+      });
   };
   if (posts.length < 1) return <h1>loading</h1>;
   return (
@@ -54,7 +56,7 @@ const PostList = () => {
                 <FiEdit size={20} className="text-slate-600" />
               </Link>
               <button
-                 onClick={()=>deletePost(post._id)}
+                onClick={() => deletePost(post._id)}
                 className="p-2 hover:bg-gray-200 rounded-lg transition-colors"
               >
                 <FaRegTrashAlt size={20} className="text-red-900" />
@@ -74,7 +76,7 @@ const PostList = () => {
                   Edit
                 </Link>
                 <button
-                  onClick={()=>deletePost(post._id)}
+                  onClick={() => deletePost(post._id)}
                   className="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-md text-red-900"
                 >
                   <FaRegTrashAlt />

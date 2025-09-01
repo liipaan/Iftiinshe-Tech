@@ -6,7 +6,7 @@ import { IoMailOutline } from "react-icons/io5";
 import { TbLockPassword } from "react-icons/tb";
 import { update } from "../../Redux/api/userSlice";
 const Profile = () => {
-  const currentUser = useSelector((state) => state.currentUser);
+  const currentUser = useSelector((state) => state.currentUser.user);
   const dispatch = useDispatch();
 
   const [formData, setFormData] = useState({
@@ -18,7 +18,7 @@ const Profile = () => {
   useEffect(() => {
     if (currentUser) {
       return setFormData({
-        ...formData,
+        // ...formData,
         fullname: currentUser.fullname,
         username: currentUser.username,
         email: currentUser.email,
@@ -28,7 +28,7 @@ const Profile = () => {
     return;
   }, [currentUser]);
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     // const res = await fetch(`/api/auth`, {
     //   method: "PUT",
@@ -38,7 +38,7 @@ const Profile = () => {
     //   body: JSON.stringify(formData),
     // });
     // const data = await res.json();
-    dispatch(update({ id: currentUser._id, userInfo: formData }));
+    dispatch(update({ userInfo: formData }));
   };
   return (
     <div className="container max-w-xl mx-auto p-4  py-20">

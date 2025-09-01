@@ -7,7 +7,7 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 const NavBar = () => {
-  const currentUser = useSelector((state) => state.currentUser);
+  const currentUser = useSelector((state) => state.currentUser.user);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
     <nav className="bg-slate-800 z-150 p-3 text-white selection-none sticky top-0">
@@ -43,11 +43,10 @@ const NavBar = () => {
           {currentUser && (
             <li>
               <Link to="/Dashboard" className={styles.link}>
-               Dashboard
+                Dashboard
               </Link>
             </li>
           )}
-
         </ul>
         {/* toggle menu button */}
         <button
@@ -86,10 +85,10 @@ const NavBar = () => {
               </Link>
             </li>
           )}
-           {currentUser && (
+          {currentUser && (
             <li>
               <Link to="/Dashboard" className={`${styles.link} block`}>
-               Dashboard
+                Dashboard
               </Link>
             </li>
           )}

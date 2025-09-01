@@ -17,7 +17,7 @@ const SideBar = () => {
   const logout = () => {
     dispatch(signout());
   };
-  const currentUser = useSelector((state) => state.currentUser);
+  const currentUser = useSelector((state) => state.currentUser.user);
   const menuItems = [
     { name: "Dashboard", icon: FiHome, path: "/dashboard" },
     { name: "Posts", icon: TbLogs, path: "/dashboard/posts" },

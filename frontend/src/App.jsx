@@ -16,7 +16,7 @@ import { useSelector } from "react-redux";
 import Profile from "./Pages/dashboard/Profile";
 import Users from "./Pages/dashboard/Users";
 const App = () => {
-  const currentUser = useSelector((state) => state.currentUser);
+  const currentUser = useSelector((state) => state.currentUser.user);
 
   return (
     <div className="font-mono">
@@ -43,7 +43,10 @@ const App = () => {
           <Route path="edit-post/:id" element={<EditPost />} />
           <Route path="profile" element={<Profile />} />
 
-          <Route path="users" element={<Users />} />
+          <Route
+            path="users"
+            element={currentUser?.isAdmin ? <Users /> : <Navigate to="/" />}
+          />
         </Route>
       </Routes>
     </div>
